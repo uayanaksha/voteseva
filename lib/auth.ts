@@ -1,14 +1,13 @@
-import bcrypt from "bcryptjs"
-
 export async function hashPassword(password: string): Promise<string> {
-  const saltRounds = 10
-  return await bcrypt.hash(password, saltRounds)
+  // Store as plain text (insecure, for demo only)
+  return password;
 }
 
 export async function verifyPassword(password: string, hashedPassword: string): Promise<boolean> {
-  return await bcrypt.compare(password, hashedPassword)
+  // Compare plain text (insecure, for demo only)
+  return password === hashedPassword;
 }
 
 export function generateVoteId(): string {
-  return crypto.randomUUID()
+  return crypto.randomUUID();
 }

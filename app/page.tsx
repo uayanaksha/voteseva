@@ -10,18 +10,12 @@ import { checkUserExists, loginUser } from "./actions/auth"
 
 // EPIC number validation: 3 capital letters followed by 7 digits
 const validateEpicNumber = (epic: string): { isValid: boolean; error?: string } => {
-  if (!epic) {
-    return { isValid: false, error: "EPIC number is required" }
-  }
+  if (!epic) { return { isValid: false, error: "EPIC number is required" } }
 
-  if (epic.length !== 10) {
-    return { isValid: false, error: "EPIC number must be exactly 10 characters" }
-  }
+  if (epic.length !== 10) { return { isValid: false, error: "EPIC number must be exactly 10 characters" } }
 
   const epicPattern = /^[A-Z]{3}[0-9]{7}$/
-  if (!epicPattern.test(epic)) {
-    return { isValid: false, error: "EPIC number must be 3 capital letters followed by 7 digits (e.g., ABC1234567)" }
-  }
+  if (!epicPattern.test(epic)) { return { isValid: false, error: "EPIC number must be 3 capital letters followed by 7 digits (e.g., ABC1234567)" } }
 
   return { isValid: true }
 }

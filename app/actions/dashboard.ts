@@ -275,3 +275,13 @@ export async function reviewVerificationRequest(
     return { success: false, error: "Failed to review verification" }
   }
 }
+
+export async function getVotingHistory(epic: string) {
+  try {
+    const history = dbQueries.getVotingHistory(epic)
+    return { history, error: null }
+  } catch (error) {
+    console.error("Error fetching voting history:", error)
+    return { history: [], error: "Failed to fetch voting history" }
+  }
+}

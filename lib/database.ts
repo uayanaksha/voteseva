@@ -419,4 +419,21 @@ export const dbQueries = {
     `)
       .all()
   },
+
+  // Voting history for a user
+  getVotingHistory: (epic: string) => {
+    const db = getDatabase()
+    return db.prepare(`
+      SELECT vv.voted_at, pe.event_name, pe.description, pe.event_date, pe.start_time, pe.end_time, pe.ac_name, pe.ac_number,
+             c.epic as candidate_epic, v.fname as candidate_fname, v.lname as candidate_lname, m.name as manifesto_name
+      FROM votervotes vv
+      JOIN pollvotes pv ON vv.voteid = pv.voteid
+      JOIN poll_event pe ON pv.pollid = pe.pollid
+      JOIN candidate c ON pv.candidate_epic_id = c.epic
+      JOIN voter v ON c.epic = v.epic
+      JOIN manifesto m ON c.manifestoid = m.manifestoid
+      WHERE vv.epic = ?
+      ORDER BY vv.voted_at DESC
+    `).all(epic)
+  },
 }

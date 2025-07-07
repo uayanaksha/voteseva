@@ -1,11 +1,11 @@
 "use server"
 
-import { dbQueries } from "@/lib/database"
+import { dbQueries, getDatabase } from "@/lib/database"
 import { hashPassword, verifyPassword } from "@/lib/auth"
 
 export async function checkUserExists(epic: string) {
   try {
-    const user = dbQueries.findUserByEpic(epic.toUpperCase())
+    const user = dbQueries.findUserByEpic(epic.toUpperCase()) || dbQueries.findAdminByEpic(epic.toUpperCase())
     return {
       exists: !!user,
       error: null,
@@ -21,6 +21,7 @@ export async function loginUser(epic: string, mpin: string) {
   try {
     // First check if it's an admin
     const adminData = dbQueries.findAdminByEpic(epic.toUpperCase())
+    console.log('checking for admin login: ', adminData)
 
     if (adminData) {
       const isValidPin = await verifyPassword(mpin, adminData.hashedpin)
@@ -84,7 +85,7 @@ export async function registerUser(userData: {
     }
 
     // Check if phone number already exists
-    const db = require("@/lib/database").getDatabase()
+    const db = getDatabase()
     const phoneCheck = db.prepare("SELECT phnumber FROM voter WHERE phnumber = ?").get(userData.phone)
 
     if (phoneCheck) {

@@ -6,7 +6,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Calendar, Clock, MapPin, Users, VoteIcon } from "lucide-react"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { getActivePolls, getCandidatesForPoll, submitVote, getAllPolls, updatePollStatus } from "../actions/dashboard"
+import { getActivePolls, getCandidatesForPoll, submitVote, getAllPolls, updatePollStatus, createPoll } from "../actions/dashboard"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { useToast } from "@/components/ui/use-toast"
 
 interface User {
   epic: string
@@ -41,6 +44,19 @@ export default function Dashboard() {
   const [candidates, setCandidates] = useState<Candidate[]>([])
   const [loading, setLoading] = useState(true)
   const [voting, setVoting] = useState(false)
+  const [showCreatePoll, setShowCreatePoll] = useState(false)
+  const [creating, setCreating] = useState(false)
+  const { toast } = useToast()
+  const [pollForm, setPollForm] = useState({
+    eventName: "",
+    description: "",
+    acName: "",
+    acNumber: "",
+    eventDate: "",
+    startTime: "",
+    endTime: "",
+    maxCandidates: 5,
+  })
 
   useEffect(() => {
     const userData = localStorage.getItem("user")
@@ -67,7 +83,7 @@ export default function Dashboard() {
       if (result.error) {
         console.error("Error loading polls:", result.error)
       } else {
-        setPolls(result.polls)
+        setPolls(Array.isArray(result.polls) ? result.polls as Poll[] : [])
       }
     } catch (error) {
       console.error("Error loading polls:", error)
@@ -112,10 +128,11 @@ export default function Dashboard() {
   }
 
   const handlePollStatusChange = async (pollId: string, newStatus: string) => {
+    if (!user) return;
     try {
       const result = await updatePollStatus(pollId, newStatus)
       if (result.success) {
-        loadPolls(user!)
+        loadPolls(user)
         alert(`Poll status updated to ${newStatus}`)
       } else {
         alert(result.error || "Failed to update poll status")
@@ -123,6 +140,29 @@ export default function Dashboard() {
     } catch (error) {
       console.error("Error updating poll status:", error)
       alert("Failed to update poll status")
+    }
+  }
+
+  const handleCreatePoll = async () => {
+    if (!user) return;
+    setCreating(true)
+    try {
+      const result = await createPoll({
+        ...pollForm,
+        createdBy: user.epic,
+      })
+      if (result.success) {
+        toast({ title: "Poll created successfully!" })
+        setShowCreatePoll(false)
+        setPollForm({ eventName: "", description: "", acName: "", acNumber: "", eventDate: "", startTime: "", endTime: "", maxCandidates: 5 })
+        loadPolls(user)
+      } else {
+        toast({ title: "Failed to create poll", description: result.error, variant: "destructive" })
+      }
+    } catch (error) {
+      toast({ title: "Failed to create poll", description: "Unexpected error", variant: "destructive" })
+    } finally {
+      setCreating(false)
     }
   }
 
@@ -157,6 +197,11 @@ export default function Dashboard() {
                 : "Vote in active polls for your constituency"}
             </p>
           </div>
+          {user.role === "admin" && (
+            <Button className="bg-gradient-to-r from-orange-500 to-green-600 text-white" onClick={() => setShowCreatePoll(true)}>
+              + Create Poll Event
+            </Button>
+          )}
         </div>
 
         {/* Verification Status Alert for Voters */}
@@ -321,6 +366,59 @@ export default function Dashboard() {
                     variant="outline"
                   >
                     Close
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {showCreatePoll && (
+          <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+            <Card className="w-full max-w-lg bg-white/90 backdrop-blur-md">
+              <CardHeader>
+                <CardTitle>Create New Polling Event</CardTitle>
+                <CardDescription>Fill in the details to schedule a new polling event.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label>Event Name</Label>
+                    <Input value={pollForm.eventName} onChange={e => setPollForm(f => ({ ...f, eventName: e.target.value }))} />
+                  </div>
+                  <div>
+                    <Label>AC Name</Label>
+                    <Input value={pollForm.acName} onChange={e => setPollForm(f => ({ ...f, acName: e.target.value }))} />
+                  </div>
+                  <div>
+                    <Label>AC Number</Label>
+                    <Input value={pollForm.acNumber} onChange={e => setPollForm(f => ({ ...f, acNumber: e.target.value }))} />
+                  </div>
+                  <div>
+                    <Label>Event Date</Label>
+                    <Input type="date" value={pollForm.eventDate} onChange={e => setPollForm(f => ({ ...f, eventDate: e.target.value }))} />
+                  </div>
+                  <div>
+                    <Label>Start Time</Label>
+                    <Input type="time" value={pollForm.startTime} onChange={e => setPollForm(f => ({ ...f, startTime: e.target.value }))} />
+                  </div>
+                  <div>
+                    <Label>End Time</Label>
+                    <Input type="time" value={pollForm.endTime} onChange={e => setPollForm(f => ({ ...f, endTime: e.target.value }))} />
+                  </div>
+                  <div className="md:col-span-2">
+                    <Label>Description</Label>
+                    <Input value={pollForm.description} onChange={e => setPollForm(f => ({ ...f, description: e.target.value }))} />
+                  </div>
+                  <div className="md:col-span-2">
+                    <Label>Max Candidates</Label>
+                    <Input type="number" min={1} max={50} value={pollForm.maxCandidates} onChange={e => setPollForm(f => ({ ...f, maxCandidates: Number(e.target.value) }))} />
+                  </div>
+                </div>
+                <div className="flex justify-end space-x-2 pt-4 border-t">
+                  <Button variant="outline" onClick={() => setShowCreatePoll(false)} disabled={creating}>Cancel</Button>
+                  <Button className="bg-gradient-to-r from-orange-500 to-green-600 text-white" onClick={handleCreatePoll} disabled={creating}>
+                    {creating ? "Creating..." : "Create Poll"}
                   </Button>
                 </div>
               </CardContent>
