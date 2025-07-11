@@ -388,7 +388,7 @@ export const dbQueries = {
       .all(pollId)
   },
 
-  // Verification queries
+  :quotes``// Verification queries
   getPendingVerificationRequests: () => {
     const db = getDatabase()
     return db
@@ -418,6 +418,15 @@ export const dbQueries = {
       ORDER BY ca.applied_at ASC
     `)
       .all()
+  },
+
+  // Get all results
+  getResults: () => {
+      const db = getDatabase()
+      return db.prepare(`
+            SELECT * from 
+
+                        `).all()
   },
 
   // Voting history for a user

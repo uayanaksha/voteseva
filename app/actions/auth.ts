@@ -5,7 +5,7 @@ import { hashPassword, verifyPassword } from "@/lib/auth"
 
 export async function checkUserExists(epic: string) {
   try {
-    const user = dbQueries.findUserByEpic(epic.toUpperCase()) || dbQueries.findAdminByEpic(epic.toUpperCase())
+    const user =  dbQueries.findAdminByEpic(epic.toUpperCase()) || dbQueries.findUserByEpic(epic.toUpperCase()) 
     return {
       exists: !!user,
       error: null,

@@ -285,3 +285,9 @@ export async function getVotingHistory(epic: string) {
     return { history: [], error: "Failed to fetch voting history" }
   }
 }
+
+export async function getResults(){
+    try {
+
+    }
+}

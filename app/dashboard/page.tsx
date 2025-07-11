@@ -279,7 +279,7 @@ export default function Dashboard() {
                           onClick={() => handleViewCandidates(poll)}
                           variant="outline"
                           size="sm"
-                          disabled={poll.status !== "active" || user.verificationStatus !== "verified"}
+                          disabled={poll.status !== "active" }
                         >
                           <VoteIcon className="h-4 w-4 mr-2" />
                           {poll.status === "active" ? "Vote Now" : "View Details"}
