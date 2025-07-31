@@ -1,0 +1,505 @@
+﻿
+VoteSeva: A Polling Scheduling and Management System 
+
+________________
+
+1. Introduction
+
+
+Voteseva is a modern, secure, and accessible digital voting platform designed
+to empower democratic participation through technology. The platform aims to
+provide a transparent, user-friendly, and robust system for managing elections,
+voter verification, candidate applications, and voting processes. 
+Voteseva is built with a focus on security, accessibility, and scalability,
+making it suitable for use in local, municipal, and assembly elections across
+diverse Constituencies. Key Features:
+
+
+- Multi-factor authentication (EPIC+MPIN & AADHAR+MPIN) Voteseva employs
+  multiple authentication methods to ensure the security and  integrity of the
+  voting process. Users can authenticate using a secure MPIN  to mitigate risks
+  of unauthorized  access and enhance trust in the system.
+
+- Voter and candidate registration and verification: The platform provides a
+  seamless registration process for voters and  candidates, including document
+  upload and admin review. Verification ensures that only eligible and
+  authentic users participate, reducing the risk of  fraud and maintaining the
+  credibility of elections.
+
+- Admin dashboard for election and user management Administrators have access
+  to a comprehensive dashboard where they can manage   elections, approve or
+  reject user verifications and candidate applications,  and monitor system
+  activity. This centralized control is essential for maintaining order and
+  transparency in the electoral process.
+
+- Real-time voting and result management Voteseva supports live voting during
+  active elections and provides instant  access to results upon completion.
+  This real-time capability increases engagement and allows for timely
+  decision-making by both voters and  administrators.
+
+- Comprehensive audit logging and data integrity Every critical action within
+  the system is logged, creating a transparent and  traceable record. Audit
+  logs are vital for post-election analysis, dispute  resolution, and ensuring
+  the integrity of the voting process.
+
+________________
+
+2. System Requirements Specification (SRS)
+
+2.1 Functional Requirements
+
+
+- User Registration: Voters can register using EPIC/Aadhaar, provide personal
+  details, and set a secure MPIN.  Registration is the entry point for all
+  users, requiring them to provide  unique identifiers (EPIC/Aadhaar), contact
+  information, and a secure MPIN. This process ensures that only eligible
+  individuals can access the platform  and participate in elections.
+
+- Voter Verification: Upload of voter ID (PDF), admin review, and status update
+  (verified, pending, rejected).  To maintain the integrity of the voter base,
+  users must upload a valid voter  ID document. Administrators review these
+  submissions and update the verification status, ensuring that only verified
+  users can vote or apply as  candidates.
+
+- Candidate Application: Verified voters can apply as candidates for upcoming
+  elections, selecting a manifesto and event.  The system allows verified
+  voters to submit applications for candidacy in  upcoming elections.
+  Applicants select a manifesto and event, and their eligibility is reviewed by
+  administrators, promoting fair competition.
+
+- Admin Management: Admins can approve/reject voter verifications and candidate
+  applications, manage elections, and view results.  Administrative users have
+  the authority to oversee all critical operations,  including user
+  verification, candidate approval, election scheduling, and  result
+  publication. This role is crucial for governance and compliance.
+
+- Voting: Verified voters can vote in active elections using secure
+  authentication methods.  Only users who have completed the verification
+  process can participate in voting. The system enforces secure authentication
+  at the time of voting,  ensuring that each vote is legitimate and unique.
+
+- Results: Users and admins can view election results after completion.  Once
+  an election concludes, results are made available to both voters and
+  administrators. This transparency fosters trust and allows for public
+  scrutiny of the electoral process.
+
+- Audit Logging: All critical actions (login, vote, verification, application)
+  are logged for transparency.  The platform maintains a detailed log of all
+  significant actions, providing an immutable record for auditing, security
+  reviews, and resolving disputes.
+
+2.2 Non-Functional Requirements
+
+
+- Security: Passwords/MPINs are hashed; all sensitive actions require
+  authentication.  Security is a cornerstone of Voteseva, with all credentials
+  securely hashed  and sensitive operations protected by secure authentication.
+  This  approach minimizes the risk of data breaches and unauthorized access.
+
+- Usability: Responsive UI, clear navigation, and feedback for all user
+  actions.  The user interface is designed to be intuitive and responsive,
+  ensuring  accessibility across devices. Clear navigation and real-time
+  feedback enhance  the user experience and reduce errors.
+
+- Performance: Optimized queries, indexed database tables, and efficient data
+  seeding for test/demo.  The backend is optimized for speed and reliability,
+  with indexed tables and  efficient queries. Data seeding scripts enable rapid
+  setup for testing and  demonstrations.
+
+- Scalability: Modular design, support for multiple constituencies and
+  elections.  The system architecture is modular, allowing for easy scaling to
+  accommodate  more users, constituencies, and election types as needed.
+
+- Reliability: Database resets on server restart for testing; production-ready
+  design for persistent storage.  While the demo version resets the database on
+  restart for convenience, the architecture supports persistent storage for
+  production deployments, ensuring  data reliability.
+
+2.3 User Roles
+
+
+- Voter: Register, verify, vote, apply as candidate, view history.  Voters are
+  the primary users, responsible for registering, verifying their identity,
+  participating in elections, and optionally applying as candidates.  They can
+  also review their voting history for transparency.
+
+- Candidate: (Voter with application) Apply, campaign, view results.
+  Candidates are verified voters who have applied and been approved to contest
+  in elections. They can campaign and monitor their performance through result
+  dashboards.
+
+- Admin: Approve/reject verifications and applications, manage elections, view
+  results, audit logs.  Admins oversee the entire electoral process, ensuring
+  compliance, fairness, and transparency. Their actions are logged for
+  accountability.
+
+- Super Admin: Full access to all admin features.  The super admin has
+  unrestricted access to all administrative features,  including user
+  management, election setup, and system configuration, ensuring  top-level
+  oversight.
+
+2.4 Data Requirements
+
+
+- Voter: EPIC, Aadhaar, name, phone, email, DOB, constituency, verification
+  status, biometric data.  Each voter record contains comprehensive personal
+  and identification details, enabling robust verification and secure
+  authentication.
+
+- Candidate: Voter link, election, manifesto, party, status.  Candidate records
+  are linked to voter profiles and include information about the election,
+  chosen manifesto, party affiliation, and current status  (approved, pending,
+  rejected).
+
+- Election: Title, description, constituency, type, status, dates, candidates.
+  Elections are defined by their title, description, associated constituency,
+  type (assembly, municipal, etc.), status, schedule, and participating
+  candidates.
+
+- Verification/Application: Document upload, status, admin review, rejection
+  reason.  Verification and application records track the submission of
+  documents, current status, admin reviews, and reasons for rejection, ensuring
+  transparency and traceability.
+
+- Votes: Voter, election, candidate, method, timestamp.  Each vote is recorded
+  with references to the voter, election, candidate,  voting method (web,
+  mobile, kiosk), and timestamp, supporting auditability.
+
+- Audit Logs: User, action, entity, details, timestamp.  Audit logs capture
+  every significant action, including the user involved, the  action taken, the
+  affected entity, detailed context, and the exact time,  providing a complete
+  activity trail.
+
+2.5 Testing Scenarios
+
+
+- Voter login, voting, history, verification.  The system is tested for all
+  voter flows, including login via  MPIN casting votes, viewing history, and
+  submitting  verification requests, ensuring end-to-end reliability.
+
+- Admin login, election/user/candidate management, results.  Admin scenarios
+  cover login, managing elections and users, reviewing  applications, and
+  publishing results, validating the robustness of  administrative controls.
+
+- Candidate application, campaign, results.  Candidate flows are tested from
+  application submission to campaign management  and result viewing, ensuring a
+  seamless experience for aspiring candidates.
+
+________________
+
+3. Application Navigation and User Experience
+
+3.1 Landing Page
+
+
+- Introduction to Voteseva, features, and secure login options.  The landing
+  page welcomes users with a brief overview of Voteseva,  highlighting its core
+  features and the importance of secure, accessible digital voting. It sets the
+  tone for a trustworthy and modern electoral  experience.
+
+- Multi-step authentication: identifier (EPIC/Aadhaar), method selection
+  (MPIN), login.  Users are guided through a step-by-step authentication
+  process, starting with  identity input and followed by the selection of a
+  preferred authentication method. This ensures both security and user
+  flexibility.
+
+- Registration link for new users.  Prominently displayed, the registration
+  link encourages new users to join the platform, supporting inclusivity and
+  growth of the voter base.
+
+3.2 Registration
+
+
+- Form for EPIC, name, phone, DOB, email, constituency, MPIN.  The registration
+  form collects all necessary information to uniquely identify and authenticate
+  users, ensuring compliance with electoral regulations and  data integrity.
+
+- Validation for all fields, age check (18+), and constituency selection.
+  Built-in validation prevents errors and ensures only eligible users (18+)
+  from valid constituencies can register, maintaining the integrity of the
+  voter database.
+
+3.3 Dashboard (Role-based)
+
+
+- Voter Dashboard: Active polls, verification status, quick stats, voting
+  history, candidate application.  The voter dashboard provides a personalized
+  overview, displaying current polls, verification status, and quick access to
+  voting history and candidate application features.
+
+- Admin Dashboard: Polling events management, candidate approvals, voter
+  verification, results.  Admins access a powerful dashboard to manage all
+  aspects of the election  process, from event scheduling to candidate and
+  voter approvals, ensuring  smooth operations.
+
+- Sidebar navigation for all major features.  A consistent sidebar navigation
+  structure allows users to quickly access all  major features, improving
+  usability and reducing learning curves.
+
+3.4 Verification
+
+
+- Upload voter ID (PDF), status card (verified/pending/rejected), admin review
+  process.  The verification process is streamlined, allowing users to upload
+  documents  and track their status in real time. Admins review submissions and
+  provide  feedback, ensuring transparency.
+
+- Requirements: clear, readable PDF, matching EPIC, not expired.  Strict
+  requirements for document uploads ensure that only valid, up-to-date,  and
+  legible documents are accepted, reducing the risk of fraud.
+
+3.5 Candidate Application
+
+
+- Select polling event and manifesto, submit application.  Verified voters can
+  easily apply as candidates by selecting an event and manifesto, simplifying
+  the application process and encouraging participation.
+
+- Requirements: must be verified, one application per event, admin approval
+  required.  Eligibility checks and admin reviews ensure that only qualified
+  candidates  are approved, maintaining the fairness of the election.
+
+- Application process: submit, admin review, approval/campaign.  The
+  application process is transparent, with clear steps from submission to
+  admin review and final approval, after which candidates can begin their
+  campaigns.
+
+3.6 Voting
+
+
+- List of active elections, candidates, and manifestos.  Voters are presented
+  with a clear list of ongoing elections, available  candidates, and their
+  manifestos, enabling informed decision-making.
+
+- Secure voting process, confirmation, and result viewing.  The voting process
+  is designed to be secure and user-friendly, with  confirmation steps and
+  immediate access to results post-election.
+
+3.7 Admin Features
+
+
+- Approve/reject verifications and applications, manage elections, view
+  results, audit logs.  Admins have comprehensive tools to manage all aspects
+  of the election, from  user verification to result publication, ensuring
+  accountability.
+
+- Modal dialogs for document/candidate review, rejection reasons.  Interactive
+  modal dialogs facilitate efficient review and decision-making,  allowing
+  admins to provide reasons for rejections and maintain clear  communication.
+
+________________
+
+4. Infrastructure and Database Design
+
+4.1 Database
+
+
+- SQLite (better-sqlite3) for local/test; schema includes tables for voters,
+  admins, elections, candidates, applications, verifications, votes, audit
+  logs, manifestos, results.  The database is designed for both simplicity and
+  extensibility, using SQLite  for local development and testing. The schema
+  covers all entities required for a full-featured election system.
+
+
+- Indexed fields for performance (EPIC, Aadhaar, status, etc.).  Indexing key
+  fields ensures fast lookups and efficient query performance,  which is
+  critical for real-time operations during elections.
+
+
+- Seeded with ~300 voters, 10 admins, 25 elections, 100 candidates, 50
+  applications, 75 verifications, 200 votes, 500 audit logs.  Pre-seeded data
+  enables comprehensive testing and demonstration of all features, simulating a
+  realistic election environment.
+
+4.2 Authentication
+
+
+- MPIN (6-digit), hashed credentials.  Securely  hashed. MPIN is simulated for
+  demo purposes, with hooks for real-world integration.
+
+
+- Admin and voter login flows, session management via localStorage.  Separate
+  login flows for admins and voters ensure role-based access control,  with
+  session data managed securely in the browser.
+
+4.3 File Storage
+
+
+- Voter ID uploads as base64 (demo), with production-ready hooks for cloud
+  storage.  Document uploads are handled as base64 strings for demo purposes,
+  but the  architecture supports integration with cloud storage solutions for
+  production  use.
+
+4.4 Application Structure
+
+
+- Next.js app directory structure: app/ (pages, dashboard, register, voting),
+  components/ (UI, layout), lib/ (database, auth), hooks/ (custom hooks),
+  scripts/ (setup, seeding).  The codebase is organized for clarity and
+  maintainability, with a clear  separation of concerns and modular components.
+
+
+- Modular, maintainable, and scalable codebase.  The modular design allows for
+  easy updates, feature additions, and scaling as  the platform grows.
+
+________________
+
+5. Technologies Used
+
+
+- Next.js (v15+): React-based SSR/SSG framework for frontend and backend.
+  Next.js provides a robust foundation for building scalable, high-performance
+  web applications, supporting both server-side and static rendering.
+
+- React (v19): Component-based UI.  React enables the creation of reusable,
+  interactive UI components, streamlining development and ensuring a consistent
+  user experience.
+
+- Tailwind CSS: Utility-first CSS framework, custom theming.  Tailwind CSS
+  allows for rapid UI development with utility classes and  supports custom
+  theming for brand consistency.
+
+- Radix UI: Accessible, headless UI primitives.  Radix UI components ensure
+  accessibility and flexibility, allowing developers  to build custom,
+  accessible interfaces.
+
+- better-sqlite3: Fast, simple SQLite database for local/test.  better-sqlite3
+  offers a performant and easy-to-use database solution for  local development
+  and testing scenarios.
+
+- bcryptjs: Password/MPIN hashing.  bcryptjs is used to securely hash user
+  credentials, protecting sensitive data  from breaches.
+
+- Supabase: (optional) for cloud database integration.  Supabase provides a
+  scalable, cloud-based backend option, enabling easy  migration from local
+  SQLite to a production-ready environment.
+
+- Lucide React: Icon library.  Lucide React supplies a wide range of modern,
+  customizable icons, enhancing the visual appeal of the application.
+
+- Zod: Schema validation.  Zod is used for validating data structures, ensuring
+  that all inputs and API  responses conform to expected formats.
+
+- date-fns: Date utilities.  date-fns offers a comprehensive set of utilities
+  for date manipulation, essential for scheduling and displaying election
+    events.
+
+- Other: class-variance-authority, clsx, embla-carousel-react, recharts, etc.
+  Additional libraries are used to enhance UI flexibility, manage class names,
+  provide carousels, and visualize data, contributing to a rich user
+  experience.
+
+________________
+
+6. Conclusion: Limitations, Scalability, and Future Scope
+
+6.1 Limitations
+
+
+- Local SQLite database resets on server restart (for demo/testing).  The
+  current implementation uses a local SQLite database that resets on each
+  server restart, which is suitable for testing but not for production.
+  Persistent storage solutions are recommended for deployment.
+
+- File uploads are base64 and not stored persistently; production should use
+  cloud storage.  Document uploads are currently handled as base64 strings and
+  are not stored persistently. Integration with cloud storage services is
+  necessary for production use.
+
+- No real-time updates for results or voting status (can be added with
+  websockets or polling).  The platform does not currently support real-time
+  updates for election results or voting status. This can be addressed by
+  implementing websockets or polling mechanisms.
+
+- No email/SMS notifications (can be integrated).  The absence of email and SMS
+  notifications limits user engagement and timely  communication. These
+  features can be added for a more robust system.
+
+6.2 Scalability
+
+
+- Modular codebase allows migration to cloud databases (PostgreSQL, Supabase,
+  etc.).  The modular architecture of “Voteseva” makes it straightforward to
+  migrate from  local databases to scalable cloud solutions, supporting larger
+  user bases and  more complex election scenarios.
+
+- Can scale to multiple regions, constituencies, and election types.  The
+  system is designed to handle multiple regions and election types, making  it
+  adaptable to various organizational and governmental needs.
+
+- UI and backend can be containerized and deployed on cloud infrastructure.
+  Both the frontend and backend can be containerized using technologies like
+  Docker, enabling easy deployment and scaling on cloud platforms.
+
+6.3 Further Integration Ideas
+
+
+- Integration with Aadhaar/UIDAI APIs for real-time identity verification.
+  Connecting with official Aadhaar/UIDAI APIs would enable real-time,
+  government-grade identity verification, further enhancing security and trust.
+
+- SMS/email notifications for status updates, OTPs, and results.  Implementing
+  SMS and email notifications would keep users informed about  important
+  events, such as verification status, OTP delivery, and election  results.
+
+- Real biometric authentication (fingerprint, face ID) using hardware SDKs.
+  Integrating with biometric hardware SDKs would allow for genuine fingerprint
+  or facial recognition, providing the highest level of authentication
+  security.
+
+- Blockchain-based vote recording for tamper-proof audit trails.  Leveraging
+  blockchain technology could create immutable, tamper-proof records  of all
+  votes, ensuring the highest level of transparency and trust.
+
+- Real-time dashboards for election monitoring and analytics.  Real-time
+  dashboards would provide administrators and the public with  up-to-date
+  insights into election progress and outcomes.
+
+- Multi-language support for wider accessibility.  Adding support for multiple
+  languages would make the platform accessible to a  broader audience,
+  promoting inclusivity.
+
+- Accessibility enhancements (screen readers, high-contrast modes).  Enhancing
+  accessibility features would ensure that users with disabilities can fully
+  participate in the electoral process.
+
+- Mobile app version for Android/iOS.  Developing native mobile applications
+  would increase accessibility and convenience for users on the go.
+
+6.4 Scope
+
+
+- Suitable for local, municipal, and assembly elections.  Voteseva is designed
+  to meet the needs of various election types, from small  local polls to
+  large-scale assembly elections, making it highly versatile.
+
+- Can be extended for university, organizational, or private elections.  The
+  platform's flexible architecture allows it to be adapted for use in
+  universities, organizations, or private groups, broadening its applicability.
+
+- Designed for extensibility, security, and compliance with election commission
+  guidelines.  Compliance with regulatory standards and a focus on
+  extensibility and  security ensure that Voteseva can be trusted for official
+  use.
+
+________________
+
+7. Appendices
+
+
+- Sample credentials, test scenarios, and database statistics The appendices
+  provide detailed sample data, test scenarios, and database statistics to
+  support testing, demonstration, and further development.
+
+- Entity-relationship diagrams and UI screenshots Visual aids such as ER
+  diagrams and UI screenshots will be included to  further clarify the system's
+  structure and user experience.
+
+________________
+
+8. References
+
+
+* https://www.indiavotes.com/ : Voting database structure,
+* https://electoralsearch.eci.gov.in/: EPIC id login page inspiration
+* https://voters.eci.gov.in/: India voter portal
